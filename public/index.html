@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sancocho Arepa Bollo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Outfit:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Sancocho Arepa Bollo</h1>
+            <div id="user-info" class="hidden">
+                <span>Hola, <span id="username-display"></span>!</span>
+                <button id="logout-btn" class="btn-secondary">Salir</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Login Section -->
+            <section id="login-section" class="card">
+                <h2>¡Bienvenido!</h2>
+                <p>Ingresa tu nombre para jugar.</p>
+                <form id="login-form">
+                    <input type="text" id="username-input" placeholder="Tu nombre" required maxlength="15">
+                    <button type="submit" class="btn-primary">Jugar</button>
+                </form>
+            </section>
+
+            <!-- Game Section -->
+            <section id="game-section" class="hidden">
+                <div class="scoreboard">
+                    <div class="score-box">
+                        <h3>Tú</h3>
+                        <span id="player-score">0</span>
+                    </div>
+                    <div class="score-box">
+                        <h3>PC</h3>
+                        <span id="system-score">0</span>
+                    </div>
+                </div>
+
+                <div class="game-area">
+                    <div class="choices">
+                        <button class="choice-btn" data-choice="Sancocho">
+                            <img src="img/sancocho.svg" alt="Sancocho">
+                            <span>Sancocho</span>
+                        </button>
+                        <button class="choice-btn" data-choice="Arepa’e Huevo">
+                            <img src="img/arepa.svg" alt="Arepa">
+                            <span>Arepa</span>
+                        </button>
+                        <button class="choice-btn" data-choice="Bollo">
+                            <img src="img/bollo.svg" alt="Bollo">
+                            <span>Bollo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="result-area" class="result-area hidden">
+                    <p id="result-message"></p>
+                    <div id="match-details">
+                        <span id="player-choice-display"></span> vs <span id="system-choice-display"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard Section -->
+            <section id="leaderboard-section" class="card">
+                <h2>Tabla de Líderes</h2>
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Jugador</th>
+                            <th>Victorias</th>
+                            <th>Derrotas</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Rows will be populated by JS -->
+                        <tr>
+                            <td colspan="3">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <footer>
+            <p>Hecho con sabor caribeño 🌴</p>
+        </footer>
+    </div>
+
+    <!-- Popup for animations -->
+    <div id="result-popup" class="popup hidden">
+        <div class="popup-content">
+            <h2 id="result-text">WIN</h2>
+        </div>
+    </div>
+
+    <!-- Match Over Modal -->
+    <div id="match-over-modal" class="popup hidden">
+        <div class="popup-content relative">
+            <span id="close-modal-btn" class="close-btn">&times;</span>
+            <h2 id="match-result-title">¡Victoria!</h2>
+            <p id="match-result-message">Ganaste el partido 2-1</p>
+            <button id="play-again-btn" class="btn-primary">Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <script type="module" src="../src/app.js"></script>
+</body>
+
+</html>
